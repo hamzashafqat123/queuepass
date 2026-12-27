@@ -1,0 +1,40 @@
+# Two app containers sharing one real Redis. Open http://localhost:8105
+x-app: &app
+  build: .
+  image: queuepass
+  depends_on:
+    redis:
+      condition: service_healthy
+  environment:
+    QUEUEPASS_DEMO: "1"
+    # The demo page plays in the first room. The second is small, for trying the API.
+    QUEUEPASS_EVENTS: demo=100,concert=5
+    QUEUEPASS_REDIS_URL: redis://redis:6379/0
+    # Both containers must sign with the same secret. This one is for the demo only.
+    QUEUEPASS_SECRETS: ${QUEUEPASS_SECRETS:-demo-only-secret-demo-only-secret}
+  healthcheck:
+    test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8105/health', timeout=2)"]
+    interval: 5s
+    timeout: 3s
+    retries: 12
+
+services:
+  redis:
+    image: redis:7-alpine
+    # The line is worth keeping: write it to disk every second, and never evict keys.
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory-policy", "noeviction"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  app-a:
+    <<: *app
+    ports:
+      - "127.0.0.1:8105:8105"
+
+  app-b:
+    <<: *app
+    ports:
+      - "127.0.0.1:8106:8105"

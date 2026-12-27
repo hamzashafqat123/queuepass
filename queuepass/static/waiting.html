@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>You are in line - QueuePass</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="waiting">
+  <main>
+    <h1 id="title">Finding your place</h1>
+    <p id="number" class="big" hidden></p>
+    <p id="detail"></p>
+    <p id="hint" class="muted"></p>
+    <div class="actions">
+      <button type="button" id="buy" hidden>Buy the ticket</button>
+      <button type="button" id="again" hidden>Join again</button>
+      <button type="button" id="leave" class="plain" hidden>Leave</button>
+    </div>
+    <p id="notice" class="notice" role="status"></p>
+  </main>
+  <script src="/static/waiting.js"></script>
+</body>
+</html>

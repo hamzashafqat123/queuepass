@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "queuepass"
+version = "1.0.0"
+description = "A virtual waiting room for ticket sales"
+authors = [{ name = "Hamza Shafqat" }]
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = ["fastapi>=0.115", "uvicorn>=0.30", "redis>=5.1"]
+
+[project.optional-dependencies]
+demo = ["fakeredis[lua]>=2.30"]
+dev = ["queuepass[demo]", "httpx>=0.27", "mypy>=1.11", "pytest>=8", "pytest-asyncio>=0.24", "ruff>=0.6"]
+
+[tool.setuptools]
+packages = ["queuepass", "queuepass.demo"]
+
+[tool.setuptools.package-data]
+queuepass = ["lua/*.lua", "static/*"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "ASYNC", "RUF", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["ASYNC110"]  # they poll for what other servers do
+
+[tool.mypy]
+strict = true
+packages = ["queuepass"]

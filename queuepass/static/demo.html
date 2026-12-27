@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QueuePass - a virtual waiting room</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>QueuePass</h1>
+      <p class="tagline">Thousands arrive at once, a fixed number may buy at a time. Four app servers let buyers in, and Redis keeps them in order.</p>
+    </div>
+    <nav><a href="/docs">API docs</a><a href="/health">Health</a></nav>
+  </header>
+
+  <main>
+    <section class="controls" aria-label="Controls">
+      <div>
+        <label for="buyers">Buyers</label>
+        <select id="buyers"><option>1000</option><option selected>2000</option><option>3000</option></select>
+        <button type="button" id="open">Open the sale</button>
+        <button type="button" id="close" class="plain" disabled>Close every page</button>
+      </div>
+      <div class="slider">
+        <label for="limit">At checkout, at most</label>
+        <input type="range" id="limit" min="10" max="300" step="10">
+        <output id="limit-value" for="limit"></output>
+      </div>
+      <a id="join" class="button" target="_blank">Join the line yourself</a>
+    </section>
+    <p id="notice" class="notice" role="status"></p>
+
+    <section class="counts" aria-label="Live counts">
+      <div><h2>Waiting</h2><p class="big" id="waiting">0</p></div>
+      <div class="main">
+        <h2>At checkout</h2>
+        <p class="big"><span id="active">0</span> <small>of <span id="of">0</span></small></p>
+        <div class="room" aria-hidden="true"><div id="fill"></div></div>
+      </div>
+      <div><h2>Finished</h2><p class="big" id="finished">0</p></div>
+    </section>
+
+    <section>
+      <div class="line-head">
+        <h2>The line, in order of arrival</h2>
+        <ul class="legend" id="legend"></ul>
+      </div>
+      <canvas id="line" height="10" role="img" aria-label="One square per simulated buyer, coloured by what they are doing"></canvas>
+      <p id="empty" class="muted">Open the sale to see one square per buyer.</p>
+    </section>
+
+    <dl class="facts" id="facts"></dl>
+  </main>
+
+  <footer>
+    <span>Simulated buyers call the waiting room directly. Your own visit goes over HTTP.</span>
+    <span>Hamza Shafqat &middot; <a href="https://hamza-shafqat.pages.dev">hamza-shafqat.pages.dev</a></span>
+  </footer>
+  <script src="/static/demo.js"></script>
+</body>
+</html>
